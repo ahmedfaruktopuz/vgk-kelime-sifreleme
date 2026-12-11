@@ -1,7 +1,6 @@
 import tkinter as tk
 import math
 
-# Türkçe alfabe tablosu (orijinal uygulamada ö, ş, ü yok)
 harf_sayilari = {
     'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5, 'f': 6, 'g': 7, 'h': 8,
     'i': 9, 'j': 10, 'k': 11, 'l': 12, 'm': 13, 'n': 14, 'o': 15,
@@ -12,7 +11,7 @@ sayi_harfleri = {v: k for k, v in harf_sayilari.items()}
 
 
 def kelime_sifrele(kelimeler):
-    """Her harfi alfabedeki sırasının karesine çevirir."""
+
     sifreli_kelimeler = []
     for kelime in kelimeler:
         kelime = kelime.lower()
@@ -27,7 +26,7 @@ def kelime_sifrele(kelimeler):
 
 
 def kelime_cozme(sifreli_kelimeler):
-    """Sayıların karekökünü alıp harfe geri çevirir."""
+
     orijinal_kelimeler = []
     for sifreli_kelime in sifreli_kelimeler:
         kelime = ""
@@ -83,7 +82,7 @@ def sifreleme_ve_cozme_gui():
     def sifrele():
         kelimeler = kelime_entry.get().split()
         sifreli_kelimeler = kelime_sifrele(kelimeler)
-        # Çıktı biçimi çözme girişiyle aynı: "25, 484; 121, 1, 256, 841"
+
         sifreli_str = "; ".join(", ".join(map(str, s)) for s in sifreli_kelimeler)
         sifre_result_label.config(text=sifreli_str)
 
